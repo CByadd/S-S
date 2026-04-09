@@ -12,19 +12,50 @@ const App = () => {
   const videoRef = React.useRef(null);
 
   useEffect(() => {
-    // Enhanced Samsung Device Detection
-    const ua = navigator.userAgent || navigator.vendor || window.opera;
-    // Checks for: Samsung brand, Galaxy brand, SM- (Samsung Model), 
-    // or common Samsung build strings
-    const isSamsungDevice = /Samsung|SAMSUNG|Galaxy|SM-[A-Z0-9]+|GT-[A-Z0-9]+|SCH-[A-Z0-9]+|SM-G/i.test(ua);
-    
-    // Simulate verification
-    const timer = setTimeout(() => {
-      setIsSamsung(isSamsungDevice);
-      setIsLoading(false);
-    }, 1500);
+    const checkDetection = async () => {
+      // 1. Check legacy User Agent
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      let isSamsungByUA = /Samsung|SAMSUNG|Galaxy|SM-[A-Z0-9]+|GT-[A-Z0-9]+|SCH-[A-Z0-9]+|SM-G/i.test(ua);
+      
+      // 2. Check for Samsung Internet Browser specifically
+      if (/SamsungBrowser/i.test(ua)) isSamsungByUA = true;
 
-    return () => clearTimeout(timer);
+      // 3. Check modern User-Agent Client Hints (Chrome/Edge Mobile)
+      let isSamsungByHints = false;
+      if (navigator.userAgentData) {
+        try {
+          // Check brands first
+          const brands = navigator.userAgentData.brands || [];
+          isSamsungByHints = brands.some(b => /Samsung/i.test(b.brand));
+
+          // If not found in brands, check high-entropy model hint
+          if (!isSamsungByHints && navigator.userAgentData.getHighEntropyValues) {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']);
+            if (hints.model && (hints.model.includes('SM-') || /Samsung|Galaxy/i.test(hints.model))) {
+              isSamsungByHints = true;
+            }
+          }
+        } catch (e) {
+          console.error("UA Hints error:", e);
+        }
+      }
+
+      const finalDetection = isSamsungByUA || isSamsungByHints;
+      console.log("Samsung Detection Result:", { 
+        isSamsung: finalDetection, 
+        byUA: isSamsungByUA, 
+        byHints: isSamsungByHints,
+        ua: ua
+      });
+      
+      // Simulate verification delay for premium feel
+      setTimeout(() => {
+        setIsSamsung(finalDetection);
+        setIsLoading(false);
+      }, 1500);
+    };
+
+    checkDetection();
   }, []);
 
   const handleTogglePlay = () => {
