@@ -116,12 +116,12 @@ const App = () => {
             <Smartphone size={20} />
             <span style={{ fontSize: '0.9rem' }}>Samsung Core v1.0.4</span>
           </div>
-          <button 
+          {/* <button 
             onClick={() => setIsSamsung(true)} 
             style={{ marginTop: '20px', background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(255,255,255,0.4)', padding: '5px 10px', borderRadius: '5px', cursor: 'pointer', fontSize: '0.7rem' }}
           >
             (Debug) Bypass for testing
-          </button>
+          </button> */}
         </motion.div>
       </div>
     );
