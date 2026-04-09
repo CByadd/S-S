@@ -196,8 +196,8 @@ const App = () => {
           opacity: 0.85,
           fontStyle: 'italic'
         }}>
-          idhu na ennaku enna thoonucho adha apdiye pesunadhu without any editing as single stretch,i did as soon i got home, because i known i may not able to attent your call when you did
-so only i recorded and sent you, this message will be deleted automatically from the time you have watched it in 6 hours. I am sorry ma, ennaku romba verupa un mela due to other works ellarum just using me and completing thheir, i dont even get credits for that i cant even ask for that because you known i cant ask anything that i want bold out, i dont even know how to say sorry to you, but please undeerstand that i am doing this all for your Good only and i care about you a lot         </p>
+          idhu na ennaku enna thoonucho adha apdiye pesunadhu without any editing as single stretch,i did as soon i got home, because i known i may not able to attent your call when you do
+so only i recorded and sent you, this message will be deleted automatically from the time you have watched it in 6 hours. I am sorry ma, ennaku romba verupa irruku ,un mela illa due to other works ellarum just using me and completing their works, i dont even get credits for that i cant even ask for that because you known i cant ask anything that i want boldly out, i dont even know how to say sorry to you, but please undeerstand that i am doing this all for your Good only and i care about you a lot         </p>
         <div style={{ 
           display: 'inline-flex', 
           alignItems: 'center', 
