@@ -187,7 +187,7 @@ const App = () => {
               width: '100%'
             }}
           >
-        <p style={{ 
+        {/* <p style={{ 
           color: 'var(--text-main)', 
           fontSize: '0.95rem', 
           fontWeight: 400, 
@@ -197,7 +197,7 @@ const App = () => {
           fontStyle: 'italic'
         }}>
           idhu na ennaku enna thoonucho adha apdiye pesunadhu without any editing as single stretch,i did as soon i got home, because i known i may not able to attent your call when you do
-so only i recorded and sent you, this message will be deleted automatically from the time you have watched it in 6 hours. I am sorry ma, ennaku romba verupa irruku ,un mela illa due to other works ellarum just using me and completing their works, i dont even get credits for that i cant even ask for that because you known i cant ask anything that i want boldly out, i dont even know how to say sorry to you, but please undeerstand that i am doing this all for your Good only and i care about you a lot         </p>
+so only i recorded and sent you, this message will be deleted automatically from the time you have watched it in 6 hours. I am sorry ma, ennaku romba verupa irruku ,un mela illa due to other works ellarum just using me and completing their works, i dont even get credits for that i cant even ask for that because you known i cant ask anything that i want boldly out, i dont even know how to say sorry to you, but please undeerstand that i am doing this all for your Good only and i care about you a lot         </p> */}
         <div style={{ 
           display: 'inline-flex', 
           alignItems: 'center', 
@@ -234,7 +234,7 @@ so only i recorded and sent you, this message will be deleted automatically from
           aspectRatio: isPlaying ? 'unset' : '16/9'
         }}
       >
-        <video
+        {/* <video
           ref={videoRef}
           src="/hero-video.mp4"
           poster="/poster.png"
@@ -247,7 +247,7 @@ so only i recorded and sent you, this message will be deleted automatically from
             borderRadius: '24px' 
           }}
           onClick={handleTogglePlay}
-        />
+        /> */}
         
         {/* Playback Overlay */}
         <div style={{ position: 'absolute', bottom: '0', left: '0', right: '0', background: 'linear-gradient(transparent, rgba(0,0,0,0.8))', padding: isPlaying ? '40px' : '30px', borderBottomLeftRadius: '24px', borderBottomRightRadius: '24px', transition: 'padding 0.3s ease' }}>
